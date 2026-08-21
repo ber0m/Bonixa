@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonixa — Товар</title>
+<link rel="stylesheet" href="/home/berom/Документи/Bonixa/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <a href="/home/berom/Документи/Bonixa/doc/catalog.html" class="see-all">← Назад</a>
+      <button class="cart-icon-btn" onclick="toggleCart(true)">
+        🛒 <span class="cart-badge">0</span>
+      </button>
+    </header>
+
+    <div id="productDetail" class="section"></div>
+
+    <nav class="bottom-nav">
+      <a href="home/berom/Документи/Bonixa/index.html" class="nav-item"><span class="nav-icon">🏠</span>Головна</a>
+      <a href="/home/berom/Документи/Bonixa/doc/catalog.html" class="nav-item"><span class="nav-icon">🔍</span>Каталог</a>
+      <a href="#" onclick="toggleCart(true)" class="nav-item"><span class="nav-icon">🛒</span>Кошик</a>
+      <a href="/home/berom/Документи/Bonixa/doc/about.html" class="nav-item"><span class="nav-icon">ℹ️</span>Про нас</a>
+    </nav>
+  </div>
+
+  <script src="/home/berom/Документи/Bonixa/js/store.js"></script>
+  <script src="/home/berom/Документи/Bonixa/js/main.js"></script>
+  <script>
+    let qty = 1;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id'));
+      const product = Store.getProducts().find(p => p.id === id);
+      const container = document.getElementById('productDetail');
+
+      if (!product) {
+        container.innerHTML = '<h2>Товар не знайдено</h2>';
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="product-card" style="padding:16px;">
+          <img src="${product.image}" alt="${product.name}" style="width:100%; height:260px; object-fit:cover; border-radius:var(--radius-sm);">
+          <h1 style="font-size:1.4rem; margin:14px 0 8px 0;">${product.name}</h1>
+          <div style="font-size:1.4rem; font-weight:800; color:var(--primary); margin-bottom:12px;">${product.price} ₴</div>
+          <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.4; margin-bottom:20px;">${product.description}</p>
+          
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+            <span style="font-weight:600;">Кількість:</span>
+            <button onclick="updatePageQty(-1)" class="btn btn-secondary" style="padding:6px 12px;">-</button>
+            <span id="qtyVal" style="font-weight:bold; font-size:1.1rem;">1</span>
+            <button onclick="updatePageQty(1)" class="btn btn-secondary" style="padding:6px 12px;">+</button>
+          </div>
+
+          <button onclick="addToCart(${product.id}, qty)" class="btn btn-block">
+            Додати в кошик
+          </button>
+        </div>
+      `;
+    });
+
+    function updatePageQty(delta) {
+      if (qty + delta >= 1) {
+        qty += delta;
+        document.getElementById('qtyVal').textContent = qty;
+      }
+    }
+  </script>
+</body>
+</html>

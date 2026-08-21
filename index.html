@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonixa — Головна</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <a href="index.html" class="logo">✨ Bonixa</a>
+      <button class="cart-icon-btn" onclick="toggleCart(true)">
+        🛒 <span class="cart-badge">0</span>
+      </button>
+    </header>
+
+    <div class="hero-banner">
+      <h1>Естетика у кожній деталі</h1>
+      <p>Відкрийте для себе нову колекцію крафтових аксесуарів у стилі Glassmorphism.</p>
+      <a href="doc/catalog.html" class="btn">Переглянути каталог</a>
+    </div>
+
+    <section class="section">
+      <div class="section-title">
+        <span>🔥 Популярні товари</span>
+        <a  href="doc/ccatalog.html" class="see-all">Усі</a>
+      </div>
+      <div class="product-grid" id="popularProducts"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span>⚡ Акційні пропозиції</span>
+      </div>
+      <div class="product-grid" id="offerProducts"></div>
+    </section>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item active"><span class="nav-icon">🏠</span>Головна</a>
+      <a href="doc/catalog.html" class="nav-item"><span class="nav-icon">🔍</span>Каталог</a>
+      <a href="#" onclick="toggleCart(true)" class="nav-item"><span class="nav-icon">🛒</span>Кошик</a>
+      <a href="doc/cabout.html" class="nav-item"><span class="nav-icon">ℹ️</span>Про нас</a>
+    </nav>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const products = Store.getProducts();
+      document.getElementById('popularProducts').innerHTML = products.filter(p => p.isPopular).map(renderProductCard).join('');
+      document.getElementById('offerProducts').innerHTML = products.filter(p => p.isOffer).map(renderProductCard).join('');
+    });
+  </script>
+</body>
+</html>
